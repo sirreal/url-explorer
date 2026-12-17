@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>URL Explorer</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235443cf'/%3E%3Cpath d='M8 23L23 8M9 8h14v14' stroke='white' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script defer src="parser.js"></script>
+<script defer src="cases.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <h1><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#594adf"/><path d="M8 23L23 8M9 8h14v14" stroke="white" stroke-width="3" fill="none"/></svg>URL Explorer</h1>
+  <button id="tests">Web platform tests</button>
+  <button id="help">Guide</button>
+  <button id="share" class="primary">Copy link</button>
+</div></header>
+<main class="wrap">
+  <section class="inputs">
+    <div class="fields">
+      <div><label for="url">URL</label><textarea rows="2" spellcheck="false" id="url" autocapitalize="off" autocomplete="off"></textarea></div>
+      <div><label for="base">Base URL <small>Optional</small></label><textarea rows="2" id="base" placeholder="https://example.org/" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></div>
+    </div>
+    <div class="bar presets">
+      <label><input id="escaped" type="checkbox"> JSON escapes</label>
+      <span id="samples"></span>
+    </div>
+    <div id="notice" role="status"></div>
+  </section>
+  <div id="results">
+    <div class="output">
+      <div class="bar"><h2>Browser serialization</h2><button id="use">Use as input</button></div>
+      <code id="serialized" dir="ltr"></code>
+      <div id="errors"></div>
+    </div>
+    <div class="grid">
+      <div class="column">
+        <section>
+          <div class="bar"><h2>Components</h2><span id="comparison"></span></div>
+          <div id="components"></div>
+          <div id="editor">
+            <label for="property">Set a browser URL property</label>
+            <div class="bar"><select id="property"></select><input id="value" spellcheck="false" aria-label="New property value"><button id="apply">Apply</button></div>
+            <p id="decoded"></p>
+            <p id="edited" role="status"></p>
+          </div>
+        </section>
+        <section id="params">
+          <div class="bar"><h2>Search parameters</h2><button id="reserialize">Use form encoding</button></div>
+          <div id="pairs"></div>
+          <label>URLSearchParams.toString()</label><code id="form"></code>
+        </section>
+      </div>
+      <div class="column">
+        <section>
+          <div class="bar"><h2>Parser trace</h2><small id="position"></small></div>
+          <p id="trace-note"></p>
+          <div id="stepper">
+            <code id="source"></code>
+            <div class="bar controls">
+              <button id="previous" aria-label="Previous step">←</button>
+              <input type="range" min="0" id="step" aria-label="Step number">
+              <button id="next" aria-label="Next step">→</button>
+            </div>
+            <div id="transition"></div>
+            <div id="detail"></div>
+            <h3>Jump to a state</h3>
+            <div id="states"></div>
+            <div id="record"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="wrap">Runs locally. This page never visits the URL. <a href="https://url.spec.whatwg.org/" target="_blank" rel="noopener">URL Standard ↗</a> <a href="licenses.txt">Parser licenses</a> <a href="wpt-license.txt">Test license</a></footer>
+<dialog id="suite">
+  <div class="bar"><h2>Web platform tests</h2><button data-close>Close</button></div>
+  <p id="stats"></p>
+  <div class="bar"><input id="filter" type="search" placeholder="Filter cases by URL or number" aria-label="Filter cases"><label><input type="checkbox" id="failed"> Mismatches only</label></div>
+  <div id="library"></div>
+</dialog>
+<dialog id="guide">
+  <div class="bar"><h2>How to read the results</h2><button data-close>Close</button></div>
+  <p>The left column compares your browser’s URL object with jsdom’s whatwg-url 17.3.0. The symbol ∅ means an empty string. A validation issue can accompany a successful parse.</p>
+  <p>The trace instruments jsdom’s parser. Each step shows the current character, the state that processed it and the resulting buffer and URL record. The pointer can move backwards. The first step includes issues from preprocessing. Select a state to see its first step.</p>
+  <p>Select a component name to inspect its decoded value. Apply a property setter or use form encoding to replace the input with the modified absolute URL. These operations clear the base. Use JSON escapes to enter control characters like <code>\r</code> and <code>\u0000</code> without surrounding quotes.</p>
+  <p>Web platform tests compares both parsers with the URL fixture data for the fields in the table. It excludes setter tests. Selecting a case adds its expected values to the table.</p>
+  <p>Everything runs locally. Copy link includes the input and base in the fragment, including any credentials. Avoid sharing private URLs.</p>
+</dialog>
+<dialog id="manual"><div class="bar"><h2>Copy this link</h2><button data-close>Close</button></div><textarea rows="4" readonly id="link" aria-label="Link"></textarea></dialog>
+</body>
+</html>

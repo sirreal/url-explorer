@@ -1,0 +1,12 @@
+{
+  "name": "url-explorer",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.2",
+    "whatwg-url": "17.3.0"
+  }
+}
