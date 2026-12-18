@@ -1,0 +1,11 @@
+{
+  "private": true,
+  "description": "Builds site/parser.js and site/licenses.txt from whatwg-url. Not part of the deploy.",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.2",
+    "whatwg-url": "17.3.0"
+  }
+}

@@ -1,0 +1,12 @@
+{
+	"$schema": "https://spacefast.com/schemas/sf.json",
+	// Publish only the site. No build or install: site/parser.js is committed,
+	// and the bundler in tools/parser/ is run by hand.
+	"build": {
+		"outputDirectory": "site"
+	},
+	"meta": {
+		"title": "URL Explorer",
+		"description": "Compare the browser's URL parser with whatwg-url, an implementation of the URL Standard. Step through the parser's state machine, inspect components and search parameters, and run the web-platform-tests URL cases."
+	}
+}

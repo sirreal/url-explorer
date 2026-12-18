@@ -10,16 +10,28 @@ Enter a URL and optionally a base. The table compares the browser’s URL object
 - **Search parameters** shows ordered form-decoded pairs, including duplicates. Try the Normalize sample and select Use form encoding to see how spaces and tildes change.
 - **Copy link** encodes the URL, base and trace step in the fragment, including any credentials. Share only non-sensitive input. Links to local files depend on the location of the checkout. To use a link on another installation, copy its fragment onto that page’s URL.
 
+The combined input limit is 32,768 UTF-16 code units. To bound memory, the trace includes at most 2,048 steps and is disabled for preprocessed input longer than 4,096 UTF-16 code units. The parsers still process the entire input within the combined limit.
+
 ## Test cases
 
 Web platform tests compares both implementations with 893 cases from [urltestdata.json](https://github.com/web-platform-tests/wpt/blob/d9ce49d5f62eb3e3532833b0590ce7d27763556a/url/resources/urltestdata.json). Case numbers count objects from one, skipping comments. This compares parse success and the listed URL fields when the fixture supplies an expected value. It does not run the full WPT suite, setter tests or browser navigation. Differences can reflect platform choices such as file origins.
 
 [site/cases.js](site/cases.js) contains the fixture objects in order. See [the WPT license](site/wpt-license.txt). For the bundled libraries see [licenses.txt](site/licenses.txt).
 
-## Development
+## Layout
 
-Run `node --test` with Node 24 to check the committed offline bundle. No dependencies are needed to run these tests.
+- `site/` holds the published files. `sf.jsonc` tells Spacefast to publish only this folder, with no build or install step.
+- `tests/` holds the unit tests.
+- `tools/parser/` builds the committed parser bundle and license file. It is not part of the deploy.
 
-To rebuild the parser, run `npm ci` and `npm run build`. The build instruments the state dispatch in whatwg-url and bundles [parser.cjs](parser.cjs) as a classic script so it can load directly from disk. Review the instrumentation when changing parser versions.
+## Tests
 
-The combined input limit is 32,768 UTF-16 code units. To bound memory, the trace includes at most 2,048 steps and is disabled for preprocessed input longer than 4,096 UTF-16 code units. The parsers still process the entire input within the combined limit.
+Run `node --test` from the repository root with Node 24 to check the committed offline bundle. No dependencies are needed to run these tests. GitHub Actions runs them on every push to `main` and every pull request.
+
+## Rebuilding the parser
+
+```sh
+cd tools/parser && npm ci && npm run build
+```
+
+The build instruments the state dispatch in whatwg-url and bundles [parser.cjs](tools/parser/parser.cjs) as a classic script so it can load directly from disk. It writes `site/parser.js` and `site/licenses.txt`. Review the instrumentation when changing parser versions.
