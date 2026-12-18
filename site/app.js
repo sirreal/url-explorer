@@ -154,6 +154,8 @@ function showTrace(start) {
 }
 
 function render(start) {
+  $('example').selectedIndex = 1 + samples.findIndex(([, input, base = '']) =>
+    input === $('url').value && base === $('base').value);
   $('notice').textContent = '';
   $('share').disabled = true;
   $('results').hidden = true;
@@ -258,7 +260,14 @@ $('share').onclick = async () => {
     $('link').select();
   }
 };
-for (const [label,input,base] of samples) $('samples').append(button(label, () => load(input,base)));
+for (const [label, input, base] of samples) {
+  $('samples').append(button(label, () => load(input, base)));
+  $('example').add(new Option(label));
+}
+$('example').onchange = () => {
+  const [, input, base] = samples[$('example').selectedIndex - 1];
+  load(input, base);
+};
 for (const name of fields.filter(k => k !== 'origin')) $('property').append(new Option(name, name));
 $('property').value = 'hostname';
 $('property').onchange = showValue;
@@ -298,6 +307,11 @@ $('escaped').onchange = () => {
     return;
   }
   load(current.input, current.base, selected, Number($('step').value), $('escaped').checked);
+};
+// Keep the shared example in the fragment when moving focus.
+document.querySelector('a.skip').onclick = event => {
+  event.preventDefault();
+  $('main').focus();
 };
 window.onhashchange = restore;
 restore();

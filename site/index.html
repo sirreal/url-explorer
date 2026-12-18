@@ -7,19 +7,30 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
 <title>URL Explorer</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235443cf'/%3E%3Cpath d='M8 23L23 8M9 8h14v14' stroke='white' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="sirreal.css">
 <link rel="stylesheet" href="style.css">
 <script defer src="parser.js"></script>
 <script defer src="cases.js"></script>
 <script defer src="app.js"></script>
 </head>
 <body>
-<header><div class="wrap bar">
-  <h1><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#594adf"/><path d="M8 23L23 8M9 8h14v14" stroke="white" stroke-width="3" fill="none"/></svg>URL Explorer</h1>
-  <button id="tests">Web platform tests</button>
-  <button id="help">Guide</button>
-  <button id="share" class="primary">Copy link</button>
-</div></header>
-<main class="wrap">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+	<nav class="site-nav" aria-label="sirre.al">
+		<ul>
+			<li><b><a class="globe" href="https://sirre.al/" rel="home">sirre.al</a></b></li>
+			<li><a href="https://sirre.al/about/">About</a></li>
+			<li><a href="https://sirre.al/tools/">Tools</a></li>
+			<li><a href="https://sirre.al/fun/">Fun</a></li>
+		</ul>
+	</nav>
+	<h1 id="tool-title">URL Explorer</h1>
+	<div class="site-actions">
+		<button id="help">Help</button>
+		<button id="share">Copy link</button>
+	</div>
+</header>
+<main id="main" tabindex="-1" aria-labelledby="tool-title">
   <section class="inputs">
     <div class="fields">
       <div><label for="url">URL</label><textarea rows="2" spellcheck="false" id="url" autocapitalize="off" autocomplete="off"></textarea></div>
@@ -28,6 +39,8 @@
     <div class="bar presets">
       <label><input id="escaped" type="checkbox"> JSON escapes</label>
       <span id="samples"></span>
+      <label class="examples">Example <select id="example"><option disabled>Custom</option></select></label>
+      <button id="tests">Web platform tests</button>
     </div>
     <div id="notice" role="status"></div>
   </section>
@@ -41,7 +54,7 @@
       <div class="column">
         <section>
           <div class="bar"><h2>Components</h2><span id="comparison"></span></div>
-          <div id="components"></div>
+          <div id="components" tabindex="0"></div>
           <div id="editor">
             <label for="property">Set a browser URL property</label>
             <div class="bar"><select id="property"></select><input id="value" spellcheck="false" aria-label="New property value"><button id="apply">Apply</button></div>
@@ -60,14 +73,14 @@
           <div class="bar"><h2>Parser trace</h2><small id="position"></small></div>
           <p id="trace-note"></p>
           <div id="stepper">
-            <code id="source"></code>
+            <code id="source" tabindex="0"></code>
             <div class="bar controls">
               <button id="previous" aria-label="Previous step">←</button>
               <input type="range" min="0" id="step" aria-label="Step number">
               <button id="next" aria-label="Next step">→</button>
             </div>
             <div id="transition"></div>
-            <div id="detail"></div>
+            <div id="detail" tabindex="0"></div>
             <h3>Jump to a state</h3>
             <div id="states"></div>
             <div id="record"></div>
@@ -77,7 +90,7 @@
     </div>
   </div>
 </main>
-<footer class="wrap">Runs locally. This page never visits the URL. <a href="https://url.spec.whatwg.org/" target="_blank" rel="noopener">URL Standard ↗</a> <a href="licenses.txt">Parser licenses</a> <a href="wpt-license.txt">Test license</a></footer>
+<footer>Runs locally. This page never visits the URL. <a href="https://url.spec.whatwg.org/" target="_blank" rel="noopener">URL Standard ↗</a> <a href="licenses.txt">Parser licenses</a> <a href="wpt-license.txt">Test license</a></footer>
 <dialog id="suite">
   <div class="bar"><h2>Web platform tests</h2><button data-close>Close</button></div>
   <p id="stats"></p>
