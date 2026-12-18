@@ -299,5 +299,10 @@ $('escaped').onchange = () => {
   }
   load(current.input, current.base, selected, Number($('step').value), $('escaped').checked);
 };
+// Keep the shared example in the fragment when moving focus.
+document.querySelector('a.skip').onclick = event => {
+  event.preventDefault();
+  $('main').focus();
+};
 window.onhashchange = restore;
 restore();
