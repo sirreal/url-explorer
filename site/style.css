@@ -56,7 +56,8 @@ h3 { margin-top:1rem; font-size:1.125rem }
 button.component { color:var(--link); background:none; border:none; padding:0; text-decoration:underline; overflow-wrap:anywhere }
 #source, #detail { max-height: 10rem; overflow:auto }
 #states { display:flex; flex-wrap:wrap }
-footer { display:flex; gap: 1rem; padding-block:1rem; flex-wrap:wrap }
+footer { display:flex; gap: 1rem; padding-top:1rem; flex-wrap:wrap }
+footer .project-links { flex-basis: 100%; padding-top: 0 }
 dialog { width:min(94vw,42rem) }
 dialog::backdrop { background: #0006 }
 #library { margin-top: .75rem; overflow:auto; height: 52vh }
