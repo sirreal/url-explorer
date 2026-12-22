@@ -19,13 +19,16 @@ const trace = {
     });
   }
 };
+const licenses = ['whatwg-url/LICENSE.txt', 'tr46/LICENSE.md', 'punycode/LICENSE-MIT.txt', '@exodus/bytes/LICENSE'];
+const files = await Promise.all(licenses.map(async path => path + '\n\n' + await readFile('node_modules/' + path, 'utf8')));
+const notices = files.join('\n\n');
+if (notices.includes('*/')) throw Error('License text would close the banner comment');
+
 await build({
   entryPoints: ['parser.cjs'],
   outfile: '../../site/parser.js',
   bundle: true, minify: true, target: 'es2024', globalName: 'URLParser',
   plugins: [trace],
-  banner: { js: '/* Built from parser.cjs and whatwg-url 17.3.0. See licenses.txt. */' }
+  banner: { js: `/* Built from parser.cjs and whatwg-url 17.3.0. See licenses.txt. */\n/*!\n${notices.trimEnd()}\n*/` }
 });
-const licenses = ['whatwg-url/LICENSE.txt', 'tr46/LICENSE.md', 'punycode/LICENSE-MIT.txt', '@exodus/bytes/LICENSE'];
-const files = await Promise.all(licenses.map(async path => path + '\n\n' + await readFile('node_modules/' + path, 'utf8')));
-await writeFile('../../site/licenses.txt', files.join('\n\n'));
+await writeFile('../../site/licenses.txt', notices);

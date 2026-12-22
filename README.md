@@ -16,7 +16,7 @@ The combined input limit is 32,768 UTF-16 code units. To bound memory, the trace
 
 Web platform tests compares both implementations with 893 cases from [urltestdata.json](https://github.com/web-platform-tests/wpt/blob/d9ce49d5f62eb3e3532833b0590ce7d27763556a/url/resources/urltestdata.json). Case numbers count objects from one, skipping comments. This compares parse success and the listed URL fields when the fixture supplies an expected value. It does not run the full WPT suite, setter tests or browser navigation. Differences can reflect platform choices such as file origins.
 
-[site/cases.js](site/cases.js) contains the fixture objects in order. See [the WPT license](site/wpt-license.txt). For the bundled libraries see [licenses.txt](site/licenses.txt).
+[site/cases.js](site/cases.js) contains the fixture objects in order and [the WPT license](site/wpt-license.txt). [site/parser.js](site/parser.js) includes the [bundled library licenses](site/licenses.txt).
 
 ## Layout
 

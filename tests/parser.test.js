@@ -9,6 +9,11 @@ function read(name) {
 const { URLParser, cases } = Function(read('parser.js') + '\n' + read('cases.js') + '\nreturn {URLParser,cases};')();
 const { inspect } = URLParser;
 
+test('the standalone scripts include the published notices', () => {
+  assert.ok(read('parser.js').includes(read('licenses.txt')));
+  assert.ok(read('cases.js').includes(read('wpt-license.txt')));
+});
+
 test('the offline parser matches all WPT URL data, with and without the observer', () => {
   assert.equal(cases.length, 893);
   for (const [i, entry] of cases.entries()) {

@@ -11,6 +11,8 @@ test('the page links to sirre.al, Spacefast and the project source', () => {
   const badge = links.find(tag => tag.includes('href="https://spacefast.com/"'));
 
   assert.ok(header.includes('href="https://sirre.al/"'));
+  assert.ok(links.some(tag => tag.includes('href="https://url.spec.whatwg.org/"')));
+  assert.doesNotMatch(footer, /href="(?:wpt-license|licenses)\.txt"/);
   assert.ok(badge?.includes('aria-label="Made with Spacefast"'));
   const source = links.find(tag => tag.includes('href="https://github.com/sirreal/url-explorer"'));
   assert.ok(source);
