@@ -8,13 +8,13 @@ h2, h3, p { margin: 0 }
 .bar, #samples, .presets label, #suite label { display:flex; align-items:center; gap: .5rem; flex-wrap: wrap }
 h2 { margin-right: auto }
 h3, label { display: block; font-weight: bold; margin-bottom: .35rem }
-small, footer, #position, #comparison { font-size: 1rem }
+small, #position, #comparison { font-size: 1rem }
 small, footer, p, th { color: var(--muted) }
 small { margin-left: .25rem }
 button.active { background: white; border-style: inset; font-weight: bold }
 input:not([type=checkbox]) { min-width: 0; flex: 1 1 8rem; margin: 0 }
 textarea, input:not([type]), select { font: 1rem/1.4 var(--code-font) }
-textarea { display:block; resize:vertical; width:100%; padding: .5rem }
+textarea { font-size:var(--code-size); display:block; resize:vertical; width:100%; padding: .5rem }
 .fields, .grid { display: grid; grid-template-columns: minmax(0,1.45fr) minmax(0,1fr); gap: 1rem }
 .inputs { padding-bottom: 1rem }
 .presets { margin-top: .75rem }
@@ -26,7 +26,7 @@ section:not(.inputs), .output, dialog { border: 1px solid var(--border); backgro
 .output { margin-bottom: 1rem }
 #serialized { margin-top: .5rem }
 code, td, #transition, #detail, #library button { font-family:var(--code-font); white-space: pre-wrap; overflow-wrap:anywhere; unicode-bidi:isolate }
-code { display:block; font-size:1rem }
+code { display:block; font-size:var(--code-size) }
 #guide code { display:inline }
 #errors, #notice, #edited, .warn { color:var(--warn); font-size: 1rem; overflow-wrap:anywhere }
 #notice:not(:empty), #errors:not(:empty), p:not(:empty) { margin-top: .5rem }
@@ -52,7 +52,7 @@ mark { padding: 2px; outline:1px solid; font-weight: bold }
 #step { cursor:pointer }
 #transition { font-weight:bold; font-size:1rem; color:var(--link); margin-top:1rem }
 #detail { font-size:1rem; line-height:1.6; margin-top:.375rem }
-h3 { margin-top:1rem; font-size:1.125rem }
+h3 { margin-top:1rem }
 button.component { color:var(--link); background:none; border:none; padding:0; text-decoration:underline; overflow-wrap:anywhere }
 #source, #detail { max-height: 10rem; overflow:auto }
 #states { display:flex; flex-wrap:wrap }
